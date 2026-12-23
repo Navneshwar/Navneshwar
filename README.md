@@ -68,9 +68,7 @@ An offline Android/iOS forensic toolkit for Indian law enforcement: acquisition,
 - Per-examiner accounts and audit log, software write blocker, SHA-256 hashing with re-verification, evidence processing in a network-isolated container.
 - Deleted SQLite records recovered from free space and WAL with **1.000 precision** and **0.93–0.99 recall** on seeded ground truth.
 
-*No evidence ever leaves the laptop. That's the whole point.*
-
-[🔗 Explore the repository](https://github.com/Navneshwar/MobiXtract)
+*No evidence ever leaves the laptop. That's the whole point.* (Repository kept private.)
 </details>
 
 <details open>
