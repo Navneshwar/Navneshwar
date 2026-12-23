@@ -11,6 +11,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Navneshwar-181717?style=for-the-badge&logo=github)](https://github.com/Navneshwar)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/navneshwar-balakrishnan)
 [![Email](https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:navnesh463@gmail.com)
+[![TryHackMe](https://img.shields.io/badge/TryHackMe-Top%2020%25-212C42?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/navnesh463)
 
 </div>
 
@@ -18,7 +19,7 @@
 
 ## `$ whoami`
 
-I'm a **third-year student** who likes poking at systems until they reveal how they work. I build things around **cybersecurity, digital forensics, Linux, networks, and machine learning**—ideally tools that are useful, measurable, and a little less mysterious than the problem they solve.
+I'm a **third-year student** who likes poking at systems until they reveal how they work. I build things around **cybersecurity, AI/LLM security, digital forensics, Linux, networks, and machine learning**—ideally tools that are useful, measurable, and a little less mysterious than the problem they solve.
 
 My development cycle is basically:
 
@@ -33,15 +34,43 @@ I enjoy low-level details, suspicious logs, reproducible results, and the timele
 ## 🧪 Things I've been cooking
 
 <details open>
-<summary><b>🐧 ZeroTrace — Linux Security XAI</b> · Python / Linux / eBPF / ML</summary>
+<summary><b>🐧 ZeroTrace — Linux Security XAI</b> · Python / C / Linux / eBPF / scikit-learn</summary>
 <br>
-An AI-assisted Linux security project for behavioral threat detection with explainable security insights.
+An AI-assisted Linux security assistant that watches process, syscall, file, network and UID/capability events with eBPF and explains unusual behavior in plain language. First Runner-Up at the National SSM Hackathon 2026.
 
-- Processes **30 behavioral features**.
-- Uses bounded executable and temporal baselines (4,096 and 8,192 entries).
-- Recorded **0.156 ms mean** and **0.333 ms P99** selected-model inference latency per case, with **6.16 MiB** of bounded baseline state.
+- **Least-privilege design:** only the eBPF collector runs as root; the anomaly pipeline and agent run as an ordinary user behind a group-restricted (0660) Unix socket.
+- **Deterministic rules** for agent tampering, security-path changes, cross-process memory writes and corroborated privilege escalation, with an append-only JSONL audit log.
+- Processes **30 behavioral features**; **0.156 ms mean** / **0.333 ms P99** inference latency per case with **6.16 MiB** of bounded state.
 
 *The goal: catch weird behavior and have a decent explanation ready when someone asks, “Okay, but why?”*
+
+[🔗 Explore the repository](https://github.com/Navneshwar/explainable-linux-security)
+</details>
+
+<details open>
+<summary><b>🗣️ Munshi — Voice AI with Guarded LLM-to-SQL</b> · Python / FastAPI / PostgreSQL / React / LLM</summary>
+<br>
+A voice-first stock assistant for small hardware shops: the owner speaks Tamil, English or Tanglish, and Munshi records stock moves and customer requests. Built for India Runs on Voice (Scaler × Wispr Flow).
+
+- The optional LLM can only choose items from the shop's own catalogue, and every write is read back for confirmation first.
+- The “ask anything” SQL tool is fenced in: SELECT-only, system tables and functions refused, per-shop row isolation, READ ONLY transactions, a 3 s timeout and a 200-row cap, with tests proving one shop can't see another's data.
+
+*LLMs are great at writing SQL. That's exactly why it needs guard rails.*
+
+[🔗 Explore the repository](https://github.com/Navneshwar/Munshi)
+</details>
+
+<details open>
+<summary><b>📱 MobiXtract — Offline Mobile Forensics Toolkit</b> · Python / FastAPI / TypeScript / Docker / SQLite</summary>
+<br>
+An offline Android/iOS forensic toolkit for Indian law enforcement: acquisition, deleted-record recovery, tamper-evident chain of custody, and reports ready for Section 63 BSA certification.
+
+- Per-examiner accounts and audit log, software write blocker, SHA-256 hashing with re-verification, evidence processing in a network-isolated container.
+- Deleted SQLite records recovered from free space and WAL with **1.000 precision** and **0.93–0.99 recall** on seeded ground truth.
+
+*No evidence ever leaves the laptop. That's the whole point.*
+
+[🔗 Explore the repository](https://github.com/Navneshwar/MobiXtract)
 </details>
 
 <details open>
@@ -136,8 +165,10 @@ A hackathon project focused on Tor-related traffic analysis, routing analysis, e
 
 - 🥈 **First Runner-Up — National Level SSM Hackathon 2026**, Track 1; Team Lead & Lead Developer (MeitY / C-DAC).
 - 🕵️ **Top 6 of 369 teams — Tamil Nadu Police Hackathon 2025**; Top 1.6% among 2,400+ participants, as Team Lead & Lead Developer.
+- 🎯 **Top 20% on TryHackMe** — 26 rooms incl. Advent of Cyber 2026 (SQLi, IDOR, race conditions, LLM prompt injection, Wireshark, Autopsy). [Profile](https://tryhackme.com/p/navnesh463)
+- 🔓 **Open source:** merged a unit-reconciliation fix in [greencalculus-benchmark](https://github.com/greencalculus/greencalculus-benchmark/pull/29) (an LLM accuracy benchmark); proposed a fix for cross-thread statistics drift in [microsoft/mimalloc](https://github.com/microsoft/mimalloc/pull/1411), which the maintainers solved with an alternative approach.
+- 🔐 **Ethical Hacking (Elite)** — NPTEL; **Ethical Hacker** course — Cisco Networking Academy.
 - 📜 **Oracle Data Platform 2025 Foundation Associate**.
-- 🔐 **CEH — Certified Ethical Hacker** (Cisco NetAcad).
 
 Not bad for a process that occasionally forgets why it opened a terminal.
 
@@ -159,10 +190,11 @@ Not bad for a process that occasionally forgets why it opened a terminal.
 
 | Area | Current toolkit |
 |:--|:--|
-| 🔐 Security & forensics | Digital forensics, EXT4, malware/PE analysis, eBPF, threat detection, network scanning |
+| 🔐 Security & forensics | Web app security testing (OWASP Top 10), LLM security, digital forensics, malware/PE analysis, eBPF, threat detection |
+| 🧪 Security tools | Burp Suite, Nmap, Wireshark, Metasploit, Kali Linux, Gobuster, Autopsy |
 | 🧠 ML & data | PyTorch, scikit-learn, autoencoders, Gaussian Mixture Models, NetFlow/IPFIX |
 | 🖥️ Systems | Linux, Windows, TCP/IP, filesystem internals, multithreading, KVM/QEMU |
-| 🛠️ Build & test | Git, CMake, CTest, FastAPI, SQLite, MariaDB, Android Studio |
+| 🛠️ Build & test | Git, Docker, CMake, CTest, FastAPI, React, PostgreSQL, SQLite, MariaDB, Android Studio |
 
 ## 📊 The GitHub dashboard of questionable decisions
 
