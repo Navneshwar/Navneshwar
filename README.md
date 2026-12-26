@@ -61,6 +61,18 @@ A voice-first stock assistant for small hardware shops: the owner speaks Tamil, 
 </details>
 
 <details open>
+<summary><b>🛡️ JOASE — Offline Coding-Interview Trainer (Windows + Android)</b> · Python / FastAPI / React / Tauri / WebAssembly / llama.cpp</summary>
+<br>
+A coding-interview app that needs no internet: 598 known interview questions in Python and SQL plus 45 from CSES, step-by-step replay of your own code, and a small 3D knight who remembers your mistakes.
+
+- **One backend, two worlds:** the FastAPI backend that runs on Windows also runs inside the Android app, on Python compiled to WebAssembly.
+- **Local LLM only:** llama.cpp on the phone, Ollama on the PC. The model file is checked against a pinned SHA-256, and the phone's local port answers only with a per-start key.
+- **LLM-written code is treated as hostile:** an AST check refuses it first, then a Python audit hook without an off switch blocks files, processes and sockets. 40+ escape attempts live in the test suite.
+
+*The first version of that sandbox had an off switch. It did not survive review.* (Repository kept private.)
+</details>
+
+<details open>
 <summary><b>📱 MobiXtract — Offline Mobile Forensics Toolkit</b> · Python / FastAPI / TypeScript / Docker / SQLite</summary>
 <br>
 An offline Android/iOS forensic toolkit for Indian law enforcement: acquisition, deleted-record recovery, tamper-evident chain of custody, and reports ready for Section 63 BSA certification.
