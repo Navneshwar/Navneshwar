@@ -69,7 +69,9 @@ A coding-interview app that needs no internet: 598 known interview questions in 
 - **Local LLM only:** llama.cpp on the phone, Ollama on the PC. The model file is checked against a pinned SHA-256, and the phone's local port answers only with a per-start key.
 - **LLM-written code is treated as hostile:** an AST check refuses it first, then a Python audit hook without an off switch blocks files, processes and sockets. 40+ escape attempts live in the test suite.
 
-*The first version of that sandbox had an off switch. It did not survive review.* (Repository kept private.)
+*The first version of that sandbox had an off switch. It did not survive review.*
+
+[🔗 Explore the repository](https://github.com/Navneshwar/joase) · [⬇️ Download for Android or Windows](https://github.com/Navneshwar/joase/releases/latest)
 </details>
 
 <details open>
